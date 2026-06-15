@@ -27,7 +27,6 @@ enum OmniUIScreen {
     case rileyLinkSetup // will be skipped for non-Eros pods
     case pairAndPrime
     case insertCannula
-    case confirmAttachment
     case checkInsertedCannula
     case setupComplete
     case pendingCommandRecovery
@@ -50,8 +49,6 @@ enum OmniUIScreen {
         case .rileyLinkSetup: // will be skipped for non-Eros pods
             return .pairAndPrime
         case .pairAndPrime:
-            return .confirmAttachment
-        case .confirmAttachment:
             return .insertCannula
         case .insertCannula:
             return .checkInsertedCannula
@@ -265,23 +262,6 @@ class OmniUICoordinator: UINavigationController, PumpManagerOnboarding, Completi
             view.navigationItem.title = String(format: LocalizedString("Pair %1$@ Pod", comment: "Title for pod pairing screen (1: pod type brief name)"), self.podType.briefName)
             view.navigationItem.backButtonDisplayMode = .generic
             return view
-
-        case .confirmAttachment:
-            let view = AttachPodView(
-                didConfirmAttachment: { [weak self] in
-                    self?.pumpManager.podAttachmentConfirmed = true
-                    self?.stepFinished()
-                },
-                didRequestDeactivation: { [weak self] in
-                    self?.navigateTo(.deactivate)
-                },
-                podTabColor: pumpManager.podType.tabColor
-            )
-
-            let vc = hostingController(rootView: view.onAppear(perform: {UIApplication.shared.isIdleTimerDisabled = true}), onDisappear: {UIApplication.shared.isIdleTimerDisabled = false})
-            vc.navigationItem.title = LocalizedString("Attach Pod", comment: "Title for Attach Pod screen")
-            vc.navigationItem.hidesBackButton = true
-            return vc
 
         case .insertCannula:
             let viewModel = InsertCannulaViewModel(cannulaInserter: pumpManager)
