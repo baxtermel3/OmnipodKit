@@ -50,8 +50,6 @@ enum OmniUIScreen {
         case .rileyLinkSetup: // will be skipped for non-Eros pods
             return .pairAndPrime
         case .pairAndPrime:
-            return .confirmAttachment
-        case .confirmAttachment:
             return .insertCannula
         case .insertCannula:
             return .checkInsertedCannula
